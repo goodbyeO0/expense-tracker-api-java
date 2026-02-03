@@ -31,3 +31,19 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Logs ###
+logs/
+*.log
+
+### Security ###
+# Environment variables with sensitive data
+.env
+.env.local
+.env.*.local
+
+# Application configuration with credentials
+# application.yaml (contains environment variables, safe to commit)
+# But ignore any local overrides
+application-local.yaml
+application-local.properties
