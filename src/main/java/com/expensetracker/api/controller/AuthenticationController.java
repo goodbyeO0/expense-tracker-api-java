@@ -6,6 +6,7 @@ import com.expensetracker.api.dto.RegisterUserDto;
 import com.expensetracker.api.entity.User;
 import com.expensetracker.api.service.AuthenticationService;
 import com.expensetracker.api.service.JwtService;
+import com.expensetracker.api.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,11 +24,13 @@ public class AuthenticationController {
 
     private final JwtService jwtService;
     private final AuthenticationService authenticationService;
+    private final UserService userService;
 
     @PostMapping("/signup")
     public ResponseEntity<User> register(@Valid @RequestBody RegisterUserDto registerUserDto) {
         log.info("Registration request for username: {}", registerUserDto.getUsername());
         User registeredUser = authenticationService.signup(registerUserDto);
+        userService.initializeUserData(registeredUser);
         return ResponseEntity.ok(registeredUser);
     }
 

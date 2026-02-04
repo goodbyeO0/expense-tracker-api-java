@@ -25,6 +25,16 @@ security:
     secret-key: ${JWT_SECRET_KEY}
     expiration-time: ${JWT_EXPIRATION_TIME:3600000}
 
+# OpenAI Configuration
+openai:
+  api:
+    key: ${OPENAI_API_KEY}
+  model: ${OPENAI_MODEL:gpt-4o-mini}
+
+# File Upload Configuration
+file:
+  upload-dir: ${FILE_UPLOAD_DIR:uploads}
+
 # Logging Configuration
 logging:
   level:

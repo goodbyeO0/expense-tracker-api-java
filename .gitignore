@@ -47,3 +47,6 @@ logs/
 # But ignore any local overrides
 application-local.yaml
 application-local.properties
+
+### File Uploads ###
+uploads/
