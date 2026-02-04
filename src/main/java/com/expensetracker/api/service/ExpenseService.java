@@ -39,6 +39,18 @@ public class ExpenseService {
         Expense expense = buildExpense(userId, expenseDto, category);
 
         Expense savedExpense = expenseRepository.save(expense);
+
+        // Create receipt record if receiptFilePath is provided
+        if (expenseDto.getReceiptFilePath() != null && !expenseDto.getReceiptFilePath().isEmpty()) {
+            Receipt receipt = Receipt.builder()
+                    .expense(savedExpense)
+                    .filePath(expenseDto.getReceiptFilePath())
+                    .fileName(extractFileName(expenseDto.getReceiptFilePath()))
+                    .build();
+            receiptRepository.save(receipt);
+            log.info("Created receipt for expense: {} for user: {}", savedExpense.getId(), userId);
+        }
+
         log.info("Created expense with id: {} for user: {}", savedExpense.getId(), userId);
         return savedExpense;
     }

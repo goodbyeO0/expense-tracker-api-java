@@ -47,4 +47,7 @@ public class ExpenseDto {
 
     @Size(max = 500, message = "Location address must not exceed 500 characters")
     private String locationAddress;
+
+    @Size(max = 500, message = "Receipt file path must not exceed 500 characters")
+    private String receiptFilePath;
 }
