@@ -101,6 +101,8 @@ mvn spring-boot:run
 
 The API will be available at `http://localhost:8080`
 
+**Logs**: Application logs are written to `./logs/expense-tracker-api.log`
+
 ## Available Maven Commands
 
 | Command               | Description         |
